@@ -57,7 +57,7 @@ export default function HeroPortrait() {
               transition={{ delay: 0.7, duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
             >
               <motion.img
-                src={`${import.meta.env.BASE_URL}profile.webp`}
+                src="/Portfolio/profile.webp"
                 alt="Portrait of Vignesh A"
                 width={720}
                 height={900}

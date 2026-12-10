@@ -74,7 +74,7 @@ export default function Navbar() {
       <nav className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5">
         <a href="#top" className="text-fg flex items-center gap-2 font-extrabold">
           <img
-            src={`${import.meta.env.BASE_URL}profile.webp`}
+            src="/Portfolio/profile.webp"
             alt=""
             width={32}
             height={32}

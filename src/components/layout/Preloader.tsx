@@ -45,7 +45,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         </svg>
         {/* photo sharpens and gains colour as loading progresses */}
         <img
-          src={`${import.meta.env.BASE_URL}profile.webp`}
+          src="/Portfolio/profile.webp"
           alt=""
           width={720}
           height={900}

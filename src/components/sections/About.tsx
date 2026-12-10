@@ -49,7 +49,7 @@ export default function About() {
           className="border-line relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-3xl border"
         >
           <motion.img
-            src={`${import.meta.env.BASE_URL}profile.webp`}
+            src="/Portfolio/profile.webp"
             alt="Vignesh A"
             width={720}
             height={900}
