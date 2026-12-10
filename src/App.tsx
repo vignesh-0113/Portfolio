@@ -19,6 +19,7 @@ import Contact from "@/components/sections/Contact";
 
 // static page body: memoized so the preloader state change never re-renders it
 const Page = memo(function Page() {
+  useSmoothScroll()
   return (
     <>
       <Navbar />
