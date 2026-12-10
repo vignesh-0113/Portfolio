@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Warm ivory / dusty rose / deep plum */
+:root {
+  --bg: #f6f0ed;          /* Warm Ivory: page background */
+  --blush: #e8d3d3;       /* Soft Blush: background glow */
+  --rose: #a85d70;        /* Dusty Rose: primary accent */
+  --plum: #663d50;        /* Deep Plum: buttons and highlights */
+  --on-plum: #f6f0ed;     /* text on plum */
+  --fg: #29252a;          /* Charcoal: headings */
+  --muted: #858078;       /* Warm Gray: paragraph text */
+  --fg-rgb: 41, 37, 42;
+  --accent-rgb: 168, 93, 112;
+  --card: rgba(255, 255, 255, 0.45);
+  --line: rgba(41, 37, 42, 0.1);
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.25));
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 10px 40px rgba(102, 61, 80, 0.08);
+}
+.dark {
+  --bg: #1f1b20;
+  --blush: #3d2c34;
+  --rose: #c9849a;
+  --plum: #e3b9c6;
+  --on-plum: #29252a;
+  --fg: #f6f0ed;
+  --muted: #aaa49c;
+  --fg-rgb: 246, 240, 237;
+  --accent-rgb: 201, 132, 154;
+  --card: rgba(255, 255, 255, 0.05);
+  --line: rgba(246, 240, 237, 0.12);
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-hi: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
+  --color-plum: var(--plum);
+  --color-on-plum: var(--on-plum);
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* liquid glass surface */
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(0, 0, 0, 0.04), var(--glass-shadow);
+}
+/* rose to plum shimmer used by the typewriter */
+@utility gradient-text {
+  background-image: linear-gradient(90deg, var(--rose), var(--plum), var(--rose));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+/* soft rose highlighter */
+@utility mark {
+  color: var(--fg);
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--rose) 28%, transparent) 60%, color-mix(in srgb, var(--rose) 28%, transparent) 92%, transparent 92%);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+/* chalk grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+::selection { background: var(--rose); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+/* morphing liquid blobs */
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(0, 0) rotate(0deg); }
+  33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(40px, -30px) rotate(60deg); }
+  66% { border-radius: 50% 50% 40% 60% / 40% 50% 60% 50%; transform: translate(-30px, 30px) rotate(-40deg); }
+}
+.blob { animation: blob 16s ease-in-out infinite; will-change: transform; }
+
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* button shine: a light band sweeps across on hover */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shine:hover::after { transform: translateX(120%); }
+
+/* soft pulse for the little status dots */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
+}
+.pulse { animation: pulse-ring 2.2s ease-out infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 35s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
