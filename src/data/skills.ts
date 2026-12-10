@@ -1,7 +1,7 @@
 export const skills: Record<string, string[]> = {
   Frontend: ["React.js", "Angular", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design", "TypeScript", "JavaScript"],
-  Backend: ["FastAPI", "Django REST Framework", "Python"],
-  "Data & APIs": ["PostgreSQL", "REST APIs", "WebSockets", "SSE", "Google Maps"],
+  Backend: ["FastAPI", "Django REST Framework", "Python", "pandas", "Docker"],
+  "Data & APIs": ["PostgreSQL", "REST APIs", "WebSockets", "SSE", "Google Maps", "Microsoft Graph API"],
   Concepts: ["Reusable Components", "State Management", "Performance Optimization", "Data Visualization", "Real-Time Apps", "Agile"],
 };
 

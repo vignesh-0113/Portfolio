@@ -1,31 +1,32 @@
-import { useEffect } from 'react'
+import { useEffect } from "react";
+import Lenis from "lenis";
 
 export function useSmoothScroll() {
   useEffect(() => {
-    const handleAnchorClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement
-      const link = target.closest('a[href^="#"]') as HTMLAnchorElement | null
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.2 });
+    let raf = 0;
+    const loop = (t: number) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
 
-      if (!link) return
-
-      const id = link.getAttribute('href')?.slice(1)
-      if (!id) return
-
-      const element = document.getElementById(decodeURIComponent(id))
-
-      if (!element) return
-
-      event.preventDefault()
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    }
-
-    document.addEventListener('click', handleAnchorClick)
-
+    // make in-page anchor links (#projects) scroll smoothly through Lenis
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const el = document.querySelector(a.getAttribute("href")!) as HTMLElement | null;
+      if (el) {
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -70 });
+      }
+    };
+    document.addEventListener("click", onClick);
     return () => {
-      document.removeEventListener('click', handleAnchorClick)
-    }
-  }, [])
+      document.removeEventListener("click", onClick);
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
 }

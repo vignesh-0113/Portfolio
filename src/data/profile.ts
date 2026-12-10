@@ -8,7 +8,7 @@ export const profile = {
     "Software Engineer with 1.5+ years of experience building React and Angular web applications for industrial automation, production monitoring and AI-driven analytics. I build reusable component architectures, real-time dashboards and data visualizations, and optimize rendering so data-heavy interfaces stay responsive.",
   about: [
     "I'm a Software Engineer at LivNSense GreenOps in Bangalore, where I started as an intern in March 2025 and moved to a full-time role in October 2025.",
-    "I build the screens people use to run industrial operations: live process monitoring, production and quality dashboards, product dimension measurement and vehicle safety. I enjoy turning fast-moving, complex data into views that are easy to read and act on.",
+    "I build the screens people use to run industrial operations: live process monitoring, production and quality dashboards, box measurement and vehicle safety. I enjoy turning fast-moving, complex data into views that are easy to read and act on.",
     "Most of my work is in React, Angular and TypeScript. I also use Python and PostgreSQL when the job needs data processing behind the interface.",
   ],
   email: "vignesha0101@gmail.com",
@@ -21,6 +21,6 @@ export const profile = {
 
 export const stats: Stat[] = [
   { label: "Years Experience", value: 1.5, suffix: "+" },
-  { label: "Projects Shipped", value: 4, suffix: "" },
+  { label: "Projects Shipped", value: 5, suffix: "" },
   { label: "Real-time Protocols", value: 3, suffix: "" },
 ];
